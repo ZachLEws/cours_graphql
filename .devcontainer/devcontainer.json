@@ -1,0 +1,20 @@
+{
+  "name": "Lab REST vs GraphQL",
+  "build": { "dockerfile": "../Dockerfile", "context": ".." },
+  "workspaceFolder": "/app",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/app,type=bind",
+  "mounts": [
+    "target=/app/node_modules,type=volume",
+    "target=/app/backend-rest/node_modules,type=volume",
+    "target=/app/backend-graphql/node_modules,type=volume",
+    "target=/app/frontend/node_modules,type=volume"
+  ],
+  "containerEnv": { "LATENCE_MS": "80" },
+  "forwardPorts": [5173, 4000, 4001],
+  "overrideCommand": false,
+  "customizations": {
+    "vscode": {
+      "extensions": ["graphql.vscode-graphql-syntax", "dbaeumer.vscode-eslint"]
+    }
+  }
+}

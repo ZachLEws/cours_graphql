@@ -1,0 +1,10 @@
+{
+  "name": "lab-graphql",
+  "private": true,
+  "type": "module",
+  "workspaces": ["backend-rest", "backend-graphql", "frontend"],
+  "scripts": {
+    "dev": "concurrently -k -n rest,graphql,front -c blue,magenta,green \"npm run dev -w backend-rest\" \"npm run dev -w backend-graphql\" \"npm run dev -w frontend\""
+  },
+  "devDependencies": { "concurrently": "^9.1.0" }
+}

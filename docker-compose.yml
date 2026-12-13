@@ -1,0 +1,15 @@
+services:
+  lab:
+    build: .
+    ports:
+      - "5173:5173"   # Frontend React
+      - "4000:4000"   # API REST
+      - "4001:4001"   # API GraphQL
+    volumes:
+      - .:/app                      # Le code est partagé : vos modifications sont visibles tout de suite
+      - /app/node_modules           # ...mais on garde les dépendances installées dans l'image
+      - /app/backend-rest/node_modules
+      - /app/backend-graphql/node_modules
+      - /app/frontend/node_modules
+    environment:
+      - LATENCE_MS=80               # Latence artificielle de l'API REST (ms) pour rendre les écarts visibles
