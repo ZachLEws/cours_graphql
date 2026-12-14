@@ -116,6 +116,7 @@ export function CreateArticle({ api, aller }) {
 
   const envoyer = async (e) => {
     e.preventDefault();
+    reset();
     setResultat(null);
     try { setResultat({ article: await api.createArticle(form) }); setForm({ titre: '', corps: '', auteurId: form.auteurId, lieu: form.lieu }); }
     catch (erreur) { setResultat({ erreur }); }
