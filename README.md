@@ -42,7 +42,7 @@ serveurs redémarrent automatiquement (aucune reconstruction nécessaire). Recon
 Dockerfile, docker-compose.yml     Environnement (ne pas modifier)
 .devcontainer/                     Configuration VS Code Dev Containers (ne pas modifier)
 backend-rest/                      API REST Express (fournie, ne pas modifier)
-  data.js                          Données en mémoire (5 utilisateurs, 8 articles, 14 commentaires)
+  data.js                          Données en mémoire (200 utilisateurs, 1 000 articles, 5 000 commentaires)
   server.js                        Routes REST
 backend-graphql/                   VOTRE API GraphQL (GraphQL Yoga)
   package.json                     Dépendances déjà déclarées (graphql, graphql-yoga, dataloader)
@@ -107,6 +107,8 @@ Si les dépendances de `package.json` ne sont pas détectées, voir la section D
 * **GraphiQL** : http://localhost:4001/graphql (éditeur de requêtes avec autocomplétion et documentation)
 * **Logs du terminal** : les trois services y écrivent, préfixés `[rest]`, `[graphql]` et `[front]`
 * **Outils de développement du navigateur** (onglet Réseau) pour valider les mesures du panneau
+
+La requête GraphQL `articles` sans argument retourne tous les articles; `utilisateurs` retourne tous les utilisateurs et `commentaires` tous les commentaires. Le fil GraphQL charge donc tous les articles. GraphQL ne renvoie que les champs nommés dans la requête. Pour récupérer en une fois tous les enregistrements et les champs de `data.js` depuis le frontend, utilisez `apis.graphql.getAllData()`.
 
 ## 5. Dépannage
 
